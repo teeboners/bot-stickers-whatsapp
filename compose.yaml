@@ -1,0 +1,28 @@
+services:
+  bot:
+    build: .
+    restart: unless-stopped
+    init: true
+    env_file: .env
+    environment:
+      SESSION_DIR: /app/data/session
+    volumes:
+      - whatsapp-session:/app/data
+    mem_limit: 2g
+    # Raise it on bigger servers together with MAX_PARALLEL_JOBS (about 2-3 cores per simultaneous conversion).
+    cpus: 2
+    pids_limit: 512
+    read_only: true
+    tmpfs:
+      - /tmp:size=512m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: "2"
+volumes:
+  whatsapp-session:

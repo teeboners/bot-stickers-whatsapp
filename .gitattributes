@@ -1,0 +1,2 @@
+# The bot runs on Linux: keep LF endings even when cloned on Windows (CRLF breaks Dockerfile line continuations).
+* text=auto eol=lf
